@@ -1,4 +1,4 @@
-name: 'scheduled npm audit'
+name: 'npm audit'
 
 on:
   schedule:
@@ -7,6 +7,9 @@ on:
     paths:
       - '.github/workflows/audit.yml'
   workflow_dispatch:
+  push:
+    branches:
+      - 'main'
 
 jobs:
   npm-audit:
