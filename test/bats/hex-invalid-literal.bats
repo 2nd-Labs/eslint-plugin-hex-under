@@ -1,14 +1,8 @@
 #!/usr/bin/env bats
 
-setup() {
-  TMP_DIR="$(mktemp -d "$BATS_TEST_DIRNAME/.tmp.XXXXXX")"
-}
+load helpers
 
-teardown() {
-  rm -rf "$TMP_DIR"
-}
-
-@test "negative: invalid Hex-Literal" {
+@test "reports a parsing error for an invalid hexadecimal literal" {
   ORIGINAL_FILE="$TMP_DIR/original.js"
   echo "const foo = 0x1_2_3_;" > "$ORIGINAL_FILE"
 
