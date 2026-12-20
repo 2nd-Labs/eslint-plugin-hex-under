@@ -40,7 +40,7 @@ const b = 0x100; // Error: 256
 
 ## Installation
 
-Requires ESLint v9+ with flat config.
+Requires ESLint v10+ with flat config.
 
 ```bash
 npm install --save-dev eslint-plugin-hex-under
@@ -77,6 +77,43 @@ rules: {
   'hex-under/hex-under': ['error', { limit: 255 }],
 }
 ```
+
+<details>
+<summary>Oxlint compatibility</summary>
+
+## Oxlint compatibility
+
+Oxlint can use this plugin through its ESLint-compatible JavaScript plugin API.
+Install Oxlint and the plugin:
+
+```bash
+npm install --save-dev oxlint eslint-plugin-hex-under
+```
+
+Add the plugin and the rules you want to enable to `.oxlintrc.json`:
+
+```json
+{
+  "jsPlugins": ["eslint-plugin-hex-under"],
+  "rules": {
+    "hex-under/hex-under": ["error", { "limit": 255, "checkBigInt": true }],
+    "hex-under/octal-under": ["error", { "limit": 511, "checkBigInt": true }],
+    "hex-under/binary-under": ["error", { "limit": 15, "checkBigInt": true }]
+  }
+}
+```
+
+Run Oxlint normally, or use `--fix` to convert over-limit literals to decimal:
+
+```bash
+npx oxlint .
+npx oxlint . --fix
+```
+
+This requires an Oxlint version with JavaScript plugin support, which is currently
+in alpha.
+
+</details>
 
 ### Examples
 
@@ -240,7 +277,7 @@ The limit is inclusive. A literal equal to the limit is valid; a literal greater
 
 This project uses Vitest as its test runner and ESLint's RuleTester for validating rule behavior.
 
-The project also uses bats to test the output of ESLint's --fix command.
+The project also uses bats to test the output of ESLint's and Oxlint's `--fix` commands.
 
 ## Running tests
 

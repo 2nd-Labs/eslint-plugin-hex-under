@@ -3,6 +3,9 @@ import hexUnderRule from './rules/hex-under.js';
 import octalUnder from './rules/octal-under.js';
 
 const plugin = {
+  meta: {
+    name: 'hex-under',
+  },
   rules: {
     'hex-under': hexUnderRule,
     'octal-under': octalUnder,
