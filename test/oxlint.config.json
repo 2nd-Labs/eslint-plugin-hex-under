@@ -1,8 +1,8 @@
 {
   "jsPlugins": ["../src/eslint-plugin-hex-under.js"],
   "rules": {
-    "hex-under/hex-under": ["error", { "limit": 255, "checkBigInt": true }],
-    "hex-under/octal-under": ["error", { "limit": 511, "checkBigInt": true }],
-    "hex-under/binary-under": ["error", { "limit": 15, "checkBigInt": true }]
+    "hex-under/binary-under": ["error", { "checkBigInt": true, "limit": 15 }],
+    "hex-under/hex-under": ["error", { "checkBigInt": true, "limit": 255 }],
+    "hex-under/octal-under": ["error", { "checkBigInt": true, "limit": 511 }]
   }
 }

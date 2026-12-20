@@ -11,6 +11,7 @@ export default [
     ignores: [
       'coverage',
       'node_modules',
+      'test/bats/.tmp.*',
       'test/bats/fixture/**/*.js',
       'tmp/*.js',
     ],
@@ -62,6 +63,7 @@ export default [
     },
   },
   {
+    files: ['src/**/*.js', 'test/**/*.js'],
     ignores: ['test/bats/fixture/**/*.js'],
     plugins: {
       'hex-under': plugin,

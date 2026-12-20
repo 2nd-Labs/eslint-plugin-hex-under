@@ -1,7 +1,13 @@
-const BINARY_REGEX = /^0[bB][01_]+$/;
-const BINARY_REGEX_BIGINT = /^0[bB][01_]+n$/;
+import { createEslintRule } from '../adapters/eslint-rule.js';
+import { createRadixLiteralAnalyzer } from '../core/numeric-literal.js';
 
-export default {
+const analyzer = createRadixLiteralAnalyzer({
+  radix: 2,
+  literalRegex: /^0[bB][01_]+$/,
+  bigIntRegex: /^0[bB][01_]+n$/,
+});
+
+export default createEslintRule({
   meta: {
     docs: {
       description: 'Ensures binary numbers do not exceed a limit.',
@@ -38,47 +44,7 @@ export default {
         'Binary number {{ raw }} ({{ value }}) exceeds the limit of {{ limit }}.',
     },
   },
-
-  create(context) {
-    const [{ limit = 15, checkBigInt = true } = {}] = context.options;
-    return {
-      'Literal[raw=/^0[bB][01_]+n?$/]'(node) {
-        const raw = node.raw;
-
-        const isBigInt = BINARY_REGEX_BIGINT.test(raw);
-        const isBinary = BINARY_REGEX.test(raw);
-
-        if (!checkBigInt && isBigInt) return;
-
-        const normalized = raw.replace(/_/g, '').replace(/n$/, '');
-        let value = null;
-
-        if (isBigInt) {
-          value = BigInt(normalized);
-          if (value <= BigInt(limit)) return;
-        }
-
-        if (isBinary) {
-          value = parseInt(normalized.slice(2), 2);
-          if (Number.isNaN(value) || value <= limit) return;
-        }
-
-        context.report({
-          node,
-          messageId: 'valueOver',
-          data: {
-            raw: raw,
-            value: value,
-            limit: limit,
-          },
-          fix(fixer) {
-            return fixer.replaceText(
-              node,
-              isBigInt ? `${String(value)}n` : String(value),
-            );
-          },
-        });
-      },
-    };
-  },
-};
+  analyzer,
+  listenerSelector: 'Literal[raw=/^0[bB][01_]+n?$/]',
+  defaultLimit: 15,
+});

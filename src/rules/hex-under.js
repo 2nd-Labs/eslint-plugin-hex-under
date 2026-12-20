@@ -1,7 +1,13 @@
-const HEX_REGEX = /^0[xX][0-9a-fA-F_]+$/;
-const HEX_REGEX_BIGINT = /^0[xX][0-9a-fA-F_]+n$/;
+import { createEslintRule } from '../adapters/eslint-rule.js';
+import { createRadixLiteralAnalyzer } from '../core/numeric-literal.js';
 
-export default {
+const analyzer = createRadixLiteralAnalyzer({
+  radix: 16,
+  literalRegex: /^0[xX][0-9a-fA-F_]+$/,
+  bigIntRegex: /^0[xX][0-9a-fA-F_]+n$/,
+});
+
+export default createEslintRule({
   meta: {
     defaultOptions: [
       {
@@ -39,45 +45,7 @@ export default {
         'Hex number {{ raw }} ({{ value }}) exceeds the limit of {{ limit }}.',
     },
   },
-
-  create(context) {
-    const [{ limit = 255, checkBigInt = true } = {}] = context.options;
-    return {
-      'Literal[raw=/^0[xX][0-9a-fA-F_]+n?$/]'(node) {
-        const raw = node.raw;
-
-        const isHexBigInt = HEX_REGEX_BIGINT.test(raw);
-        const isHex = HEX_REGEX.test(raw);
-
-        if (!checkBigInt && isHexBigInt) return;
-
-        const normalized = raw.replace(/_/g, '').replace(/n$/, '');
-        let value = null;
-        if (isHexBigInt) {
-          value = BigInt(normalized);
-          if (value <= BigInt(limit)) return;
-        }
-        if (isHex) {
-          value = Number(normalized);
-          if (Number.isNaN(value) || value <= limit) return;
-        }
-
-        context.report({
-          node,
-          messageId: 'valueOver',
-          data: {
-            raw,
-            value,
-            limit,
-          },
-          fix(fixer) {
-            return fixer.replaceText(
-              node,
-              isHexBigInt ? `${String(BigInt(value))}n` : String(value),
-            );
-          },
-        });
-      },
-    };
-  },
-};
+  analyzer,
+  listenerSelector: 'Literal[raw=/^0[xX][0-9a-fA-F_]+n?$/]',
+  defaultLimit: 255,
+});

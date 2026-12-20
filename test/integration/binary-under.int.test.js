@@ -2,11 +2,15 @@
 
 import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
+import plugin from '../../src/eslint-plugin-hex-under.js';
 
 describe('integration test: hex-under/binary-under', () => {
   describe('comments - Integration Test with ESLint', () => {
     const eslint = new ESLint({
       baseConfig: {
+        plugins: {
+          'hex-under': plugin,
+        },
         languageOptions: {
           parserOptions: {
             ecmaVersion: 2025,

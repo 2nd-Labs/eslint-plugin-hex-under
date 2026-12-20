@@ -1,7 +1,16 @@
-const OCTAL_REGEX = /^0[oO]?[0-7_]+$/;
-const OCTAL_REGEX_BIGINT = /^0[oO]?[0-7_]+n$/;
+import { createEslintRule } from '../adapters/eslint-rule.js';
+import { createRadixLiteralAnalyzer } from '../core/numeric-literal.js';
 
-export default {
+const analyzer = createRadixLiteralAnalyzer({
+  radix: 8,
+  literalRegex: /^0[oO]?[0-7_]+$/,
+  bigIntRegex: /^0[oO]?[0-7_]+n$/,
+  shouldAnalyze(raw) {
+    return raw.startsWith('0o') || raw.startsWith('0O');
+  },
+});
+
+export default createEslintRule({
   meta: {
     docs: {
       description: 'Ensures octal numbers do not exceed a limit.',
@@ -38,51 +47,7 @@ export default {
         'Octal number {{ raw }} ({{ value }}) exceeds the limit of {{ limit }}.',
     },
   },
-
-  create(context) {
-    const [{ limit = 511, checkBigInt = true } = {}] = context.options;
-    return {
-      'Literal[raw=/^0[oO]?[0-7_]+n?$/]'(node) {
-        const raw = node.raw;
-
-        if (
-          raw.startsWith('0') &&
-          !raw.startsWith('0o') &&
-          !raw.startsWith('0O')
-        ) {
-          return;
-        }
-
-        const isBigInt = OCTAL_REGEX_BIGINT.test(raw);
-        const isOctal = OCTAL_REGEX.test(raw);
-
-        if (!checkBigInt && isBigInt) return;
-
-        const normalized = raw.replace(/_/g, '').replace(/n$/, '');
-        let value = null;
-
-        if (isBigInt) {
-          value = BigInt(normalized);
-          if (value <= BigInt(limit)) return;
-        }
-
-        if (isOctal) {
-          value = parseInt(normalized.slice(2), 8);
-          if (Number.isNaN(value) || value <= limit) return;
-        }
-
-        context.report({
-          node,
-          messageId: 'valueOver',
-          data: { raw, value, limit },
-          fix(fixer) {
-            return fixer.replaceText(
-              node,
-              isBigInt ? `${String(value)}n` : String(value),
-            );
-          },
-        });
-      },
-    };
-  },
-};
+  analyzer,
+  listenerSelector: 'Literal[raw=/^0[oO]?[0-7_]+n?$/]',
+  defaultLimit: 511,
+});
