@@ -287,6 +287,16 @@ The project also uses bats to test the output of ESLint's and Oxlint's `--fix` c
 npm run test:all
 ```
 
+### Run Oxlint tests:
+
+```bash
+# Integration test
+npm run test:integration:oxlint
+
+# Bats test
+npm run test:bats:oxlint
+```
+
 ### Run Vitest:
 
 ```bash
