@@ -278,6 +278,7 @@ The limit is inclusive. A literal equal to the limit is valid; a literal greater
 This project uses Vitest as its test runner and ESLint's RuleTester for validating rule behavior.
 
 The project also uses bats to test the output of ESLint's and Oxlint's `--fix` commands.
+Bun lint integration tests are included in the Bats suite. Install Bun with npm before running them:
 
 ## Running tests
 
@@ -295,6 +296,19 @@ npm run test:integration:oxlint
 
 # Bats test
 npm run test:bats:oxlint
+```
+
+### Run ESLint Bats tests:
+
+```bash
+npm run test:bats:eslint
+```
+
+### Run Bun integration tests:
+
+```bash
+npm install --global --allow-scripts=bun bun@1.5.0
+npm run test:bats:bun
 ```
 
 ### Run Vitest:

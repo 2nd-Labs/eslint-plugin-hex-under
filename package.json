@@ -58,6 +58,8 @@
     "test": "vitest run",
     "test:all": "npm run test && npm run test:bats",
     "test:bats": "bats --print-output-on-failure --abort --verbose-run test/bats/*.bats",
+    "test:bats:bun": "bats --print-output-on-failure --abort --verbose-run test/bats/bun.bats",
+    "test:bats:eslint": "bats --print-output-on-failure --abort --verbose-run test/bats/eslint.bats",
     "test:bats:oxlint": "bats --print-output-on-failure --abort --verbose-run test/bats/oxlint.bats",
     "test:integration": "vitest run --project integration",
     "test:integration:oxlint": "vitest run --project integration test/integration/oxlint.int.test.js",
