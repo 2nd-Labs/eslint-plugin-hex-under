@@ -1,0 +1,13 @@
+{
+  "plugins": {
+    "presets": {
+      "all": ["hexUnder", "octalUnder", "binaryUnder"]
+    },
+    "rules": [
+      { "hexUnder": "./src/biome/hex-under.js" },
+      { "octalUnder": "./src/biome/octal-under.js" },
+      { "binaryUnder": "./src/biome/binary-under.js" }
+    ]
+  },
+  "version": 1
+}

@@ -11,6 +11,7 @@ export default [
     ignores: [
       'coverage',
       'node_modules',
+      'test/bats/.tmp.*',
       'test/bats/fixture/**/*.js',
       'tmp/*.js',
     ],
@@ -54,7 +55,8 @@ export default [
     plugins: {
       json,
     },
-    files: ['**/*.jsonc', '.vscode/*.json'],
+    files: ['**/*.jsonc?', '.vscode/*.json'],
+    ignores: ['package-lock.json'],
     language: 'json/jsonc',
     rules: {
       'json/no-duplicate-keys': 'error',
@@ -67,5 +69,6 @@ export default [
       'hex-under': plugin,
     },
     ...configs.all,
+    files: ['**/*.js'],
   },
 ];
