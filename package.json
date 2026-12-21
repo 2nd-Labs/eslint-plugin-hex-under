@@ -42,7 +42,13 @@
   "main": "src/eslint-plugin-hex-under.js",
   "name": "eslint-plugin-hex-under",
   "peerDependencies": {
-    "eslint": ">= 10"
+    "eslint": ">= 10",
+    "oxlint": ">= 1.98.0"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    }
   },
   "repository": "github:0xflotus/eslint-plugin-hex-under",
   "scripts": {
