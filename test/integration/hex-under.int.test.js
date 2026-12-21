@@ -7,6 +7,7 @@ import plugin from '../../src/eslint-plugin-hex-under.js';
 describe('integration test: hex-under/hex-under', () => {
   describe('comments - Integration Test with ESLint', () => {
     const eslint = new ESLint({
+      overrideConfigFile: true,
       baseConfig: {
         plugins: {
           'hex-under': plugin,

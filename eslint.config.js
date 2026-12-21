@@ -55,7 +55,8 @@ export default [
     plugins: {
       json,
     },
-    files: ['**/*.jsonc', '.vscode/*.json'],
+    files: ['**/*.jsonc?', '.vscode/*.json'],
+    ignores: ['package-lock.json'],
     language: 'json/jsonc',
     rules: {
       'json/no-duplicate-keys': 'error',
@@ -63,11 +64,11 @@ export default [
     },
   },
   {
-    files: ['src/**/*.js', 'test/**/*.js'],
     ignores: ['test/bats/fixture/**/*.js'],
     plugins: {
       'hex-under': plugin,
     },
     ...configs.all,
+    files: ['**/*.js'],
   },
 ];

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "plugins": [
+    "./src/biome/hex-under.js",
+    "./src/biome/octal-under.js",
+    "./src/biome/binary-under.js"
+  ]
+}

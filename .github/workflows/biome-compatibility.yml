@@ -1,0 +1,27 @@
+name: 'Biome Compatibility'
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'main'
+  pull_request:
+
+permissions:
+  contents: 'read'
+
+jobs:
+  biome-compatibility:
+    name: 'Biome Compatibility'
+    runs-on: 'ubuntu-slim'
+    steps:
+      - name: 'Checkout'
+        uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
+      - name: 'Setup Node and install dependencies'
+        uses: './.github/actions/setup-node-and-install'
+        with:
+          node-version: '26'
+      - name: 'Biome integration test'
+        run: 'npm run test:integration:biome'
+      - name: 'Biome Bats tests'
+        run: 'npm run test:bats:biome'

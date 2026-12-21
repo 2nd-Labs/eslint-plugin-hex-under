@@ -1,9 +1,9 @@
 {
   "author": "0xflotus",
-  "description": "This ESLint rule proves that hex numbers are less than a specified value.",
-  "type": "module",
-  "version": "1.15.0",
+  "description": "ESLint and Biome rules that enforce limits for hexadecimal, binary, and octal literals.",
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@biomejs/runtime": "2.6.11",
     "@eslint/js": "10.0.1",
     "@eslint/json": "2.1.2",
     "@stryker-mutator/core": "10.2.0",
@@ -23,12 +23,18 @@
     "node": ">=24",
     "npm": ">=11"
   },
+  "exports": {
+    ".": "./src/eslint-plugin-hex-under.js",
+    "./presets/all": "./biome-manifest.json"
+  },
   "files": [
     "src/",
+    "biome-manifest.json",
     "README.md",
     "LICENSE"
   ],
   "keywords": [
+    "biome",
     "binary",
     "eslint",
     "eslint-plugin",
@@ -42,10 +48,14 @@
   "main": "src/eslint-plugin-hex-under.js",
   "name": "eslint-plugin-hex-under",
   "peerDependencies": {
+    "@biomejs/runtime": "^2.6.11",
     "eslint": ">= 10",
     "oxlint": ">= 1.98.0"
   },
   "peerDependenciesMeta": {
+    "@biomejs/runtime": {
+      "optional": true
+    },
     "oxlint": {
       "optional": true
     }
@@ -54,16 +64,20 @@
   "scripts": {
     "coverage": "vitest run --coverage",
     "format": "prettier . --check",
-    "lint": "eslint src test --config eslint.config.js",
+    "lint": "eslint . --config eslint.config.js",
     "test": "vitest run",
     "test:all": "npm run test && npm run test:bats",
     "test:bats": "bats --print-output-on-failure --abort --verbose-run test/bats/*.bats",
+    "test:bats:biome": "bats --print-output-on-failure --abort --verbose-run test/bats/biome.bats",
     "test:bats:bun": "bats --print-output-on-failure --abort --verbose-run test/bats/bun.bats",
     "test:bats:eslint": "bats --print-output-on-failure --abort --verbose-run test/bats/eslint.bats",
     "test:bats:oxlint": "bats --print-output-on-failure --abort --verbose-run test/bats/oxlint.bats",
     "test:integration": "vitest run --project integration",
+    "test:integration:biome": "vitest run --project integration test/integration/biome.int.test.js",
     "test:integration:oxlint": "vitest run --project integration test/integration/oxlint.int.test.js",
     "test:mutation": "stryker run",
     "test:watch": "vitest"
-  }
+  },
+  "type": "module",
+  "version": "1.15.0"
 }

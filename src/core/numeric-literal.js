@@ -13,13 +13,19 @@ export function createRadixLiteralAnalyzer({
       if (!checkBigInt && isBigInt) return null;
 
       const normalized = raw.replace(/_/g, '').replace(/n$/, '');
-      const value = isBigInt
-        ? BigInt(normalized)
-        : parseInt(normalized.slice(2), radix);
+      const exactValue = [...normalized.slice(2)].reduce(
+        (value, digit) =>
+          value * BigInt(radix) + BigInt(Number.parseInt(digit, 16)),
+        0n,
+      );
+      const limitValue = BigInt(limit);
 
-      if (Number.isNaN(value) || value <= (isBigInt ? BigInt(limit) : limit)) {
-        return null;
-      }
+      if (exactValue <= limitValue) return null;
+
+      const value =
+        !isBigInt && exactValue <= BigInt(Number.MAX_SAFE_INTEGER)
+          ? Number(exactValue)
+          : exactValue;
 
       return {
         isBigInt,

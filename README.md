@@ -115,6 +115,40 @@ in alpha.
 
 </details>
 
+## Biome compatibility
+
+The plugin also provides JavaScript rules for Biome 2.6.11 and later. Biome's
+JavaScript plugin API is currently in Developer Preview and may change between
+releases. Install Biome, its runtime, and this plugin:
+
+```bash
+npm install --save-dev @biomejs/biome @biomejs/runtime eslint-plugin-hex-under
+```
+
+Enable the bundled preset in `biome.json`:
+
+```json
+{
+  "plugins": ["eslint-plugin-hex-under/presets/all"]
+}
+```
+
+Run Biome as usual, or use `--write` to convert over-limit literals to decimal:
+
+```bash
+npx biome lint .
+npx biome lint . --write
+```
+
+Biome rules use fixed defaults: hexadecimal `255`, binary `15`, and octal `511`.
+They always check BigInt literals. Biome's current JavaScript plugin API does
+not support rule options, so custom `limit` values and `checkBigInt: false` are
+available only through the ESLint and Oxlint integrations.
+
+The current Biome JavaScript plugin API is in preview. It also has no
+RuleTester-style helper, so rule behavior is covered by Vitest unit tests for
+literal analysis and CLI integration/Bats tests that load the actual plugin.
+
 ### Examples
 
 Valid with default limits
@@ -275,10 +309,12 @@ The limit is inclusive. A literal equal to the limit is valid; a literal greater
 
 ## Testing & Code Coverage
 
-This project uses Vitest as its test runner and ESLint's RuleTester for validating rule behavior.
+This project uses Vitest as its test runner and ESLint's RuleTester for validating
+the ESLint rule behavior. The Biome rules use Vitest unit tests for literal
+analysis and integration tests against the Biome CLI.
 
-The project also uses bats to test the output of ESLint's and Oxlint's `--fix` commands.
-Bun lint integration tests are included in the Bats suite. Install Bun with npm before running them:
+The project also uses Bats to test the output of ESLint's, Oxlint's, Biome's,
+and Bun's fix commands. Install Bun with npm before running its tests:
 
 ## Running tests
 
@@ -309,6 +345,16 @@ npm run test:bats:eslint
 ```bash
 npm install --global --allow-scripts=bun bun@1.5.0
 npm run test:bats:bun
+```
+
+### Run Biome tests:
+
+```bash
+# Integration test
+npm run test:integration:biome
+
+# Bats tests
+npm run test:bats:biome
 ```
 
 ### Run Vitest:

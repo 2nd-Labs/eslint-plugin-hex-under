@@ -47,6 +47,23 @@ describe('numeric literal analyzer', () => {
     expect(analyzer.analyze('0b1111', { limit: 15 })).toBeNull();
   });
 
+  it('converts numeric literals beyond the safe integer range exactly', () => {
+    expect.assertions(1);
+
+    const analyzer = createRadixLiteralAnalyzer({
+      radix: 16,
+      literalRegex: /^0[xX][0-9a-fA-F_]+$/,
+      bigIntRegex: /^0[xX][0-9a-fA-F_]+n$/,
+    });
+
+    expect(analyzer.analyze('0x20000000000001', { limit: 255 })).toStrictEqual({
+      isBigInt: false,
+      raw: '0x20000000000001',
+      value: 9007199254740993n,
+      replacement: '9007199254740993',
+    });
+  });
+
   it('can reject legacy or otherwise unsupported literal forms', () => {
     expect.assertions(1);
 
