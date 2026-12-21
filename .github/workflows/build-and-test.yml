@@ -88,47 +88,6 @@ jobs:
         with:
           node-version: '${{ matrix.node-version }}'
       - run: 'npm run test -- --logHeapUsage'
-  bats-eslint:
-    name: 'ESLint Bats Tests'
-    needs:
-      - 'audit'
-      - 'lint'
-    runs-on: 'ubuntu-slim'
-    steps:
-      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
-      - name: 'Setup Node and install dependencies'
-        uses: './.github/actions/setup-node-and-install'
-        with:
-          node-version: '26'
-      - run: 'npm run test:bats:eslint -- --formatter tap'
-  bats-oxlint:
-    name: 'Oxlint Bats Tests'
-    needs:
-      - 'audit'
-      - 'lint'
-    runs-on: 'ubuntu-slim'
-    steps:
-      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
-      - name: 'Setup Node and install dependencies'
-        uses: './.github/actions/setup-node-and-install'
-        with:
-          node-version: '26'
-      - run: 'npm run test:bats:oxlint -- --formatter tap'
-  bats-bun:
-    name: 'Bun Bats Tests'
-    needs:
-      - 'audit'
-      - 'lint'
-    runs-on: 'ubuntu-slim'
-    steps:
-      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
-      - name: 'Setup Node and install dependencies'
-        uses: './.github/actions/setup-node-and-install'
-        with:
-          node-version: '26'
-      - name: 'Install Bun via npm'
-        run: 'npm install --global --allow-scripts=bun bun@1.5.0'
-      - run: 'npm run test:bats:bun -- --formatter tap'
   mutation:
     name: 'Mutation Testing'
     needs:

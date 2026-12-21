@@ -1,0 +1,70 @@
+name: 'Compatibility Tests'
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'main'
+  pull_request:
+
+permissions:
+  contents: 'read'
+
+jobs:
+  eslint:
+    name: 'ESLint Compatibility'
+    runs-on: 'ubuntu-slim'
+    steps:
+      - name: 'Checkout'
+        uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
+      - name: 'Setup Node and install dependencies'
+        uses: './.github/actions/setup-node-and-install'
+        with:
+          node-version: '26'
+      - name: 'ESLint Bats tests'
+        run: 'npm run test:bats:eslint'
+
+  oxlint:
+    name: 'Oxlint Compatibility'
+    runs-on: 'ubuntu-slim'
+    steps:
+      - name: 'Checkout'
+        uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
+      - name: 'Setup Node and install dependencies'
+        uses: './.github/actions/setup-node-and-install'
+        with:
+          node-version: '26'
+      - name: 'Oxlint integration test'
+        run: 'npm run test:integration:oxlint'
+      - name: 'Oxlint Bats tests'
+        run: 'npm run test:bats:oxlint'
+
+  bun:
+    name: 'Bun Compatibility'
+    runs-on: 'ubuntu-slim'
+    steps:
+      - name: 'Checkout'
+        uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
+      - name: 'Setup Node and install dependencies'
+        uses: './.github/actions/setup-node-and-install'
+        with:
+          node-version: '26'
+      - name: 'Install Bun via npm'
+        run: 'npm install --global --allow-scripts=bun bun@1.5.0'
+      - name: 'Bun compatibility tests'
+        run: 'npm run test:bats:bun'
+
+  biome:
+    name: 'Biome Compatibility'
+    runs-on: 'ubuntu-slim'
+    steps:
+      - name: 'Checkout'
+        uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7
+      - name: 'Setup Node and install dependencies'
+        uses: './.github/actions/setup-node-and-install'
+        with:
+          node-version: '26'
+      - name: 'Biome integration test'
+        run: 'npm run test:integration:biome'
+      - name: 'Biome Bats tests'
+        run: 'npm run test:bats:biome'
